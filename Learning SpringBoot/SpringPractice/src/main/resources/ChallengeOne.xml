@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="UserDataBaseProvider" class ="challenge.spring.one.UserDatabaseProvider">
+    </bean>
+
+    <bean id="WebDatabaseProvider" class ="challenge.spring.one.WebDatabaseProvider">
+    </bean>
+
+    <bean id="UserManagerProvider" class ="challenge.spring.one.UserManagerProvider">
+        <constructor-arg ref="UserDataBaseProvider"/>
+    </bean>
+    <bean id="WebManagerProvider" class ="challenge.spring.one.UserManagerProvider">
+        <constructor-arg ref="WebDatabaseProvider"/>
+    </bean>
+
+</beans>
