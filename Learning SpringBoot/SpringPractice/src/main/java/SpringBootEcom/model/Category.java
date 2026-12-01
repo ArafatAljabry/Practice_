@@ -1,19 +1,18 @@
 package SpringBootEcom.model;
 
 public class Category {
-    private long categoryId;
+    private Long categoryId;
     private String categoryName;
 
-    public Category(long categoryId, String categoryName) {
-        this.categoryId = categoryId;
+    public Category( String categoryName) {
         this.categoryName = categoryName;
     }
 
-    public long getCategoryId() {
+    public Long getCategoryId() {
         return categoryId;
     }
 
-    public void setCategoryId(long categoryId) {
+    public void setCategoryId(Long categoryId) {
         this.categoryId = categoryId;
     }
 

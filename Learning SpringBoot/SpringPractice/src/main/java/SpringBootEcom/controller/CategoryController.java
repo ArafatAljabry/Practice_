@@ -4,13 +4,12 @@ import SpringBootEcom.model.Category;
 import SpringBootEcom.service.CategoryService;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 public class CategoryController {
 
-    private CategoryService categoryService;
+    private final CategoryService categoryService;
 
     public CategoryController(CategoryService categoryService){
         this.categoryService = categoryService;
@@ -27,8 +26,8 @@ public class CategoryController {
         return "Category created successfully";
     }
 
-    @DeleteMapping("/api/public/categories/{id}")
-    public String deleteCategory(@PathVariable Long id) {
-      return "nothing was the same";
+    @DeleteMapping("/api/public/categories/{categoryID}")
+    public String deleteCategory(@PathVariable Long categoryID) {
+        return categoryService.deleteCategory(categoryID);
     }
 }
